@@ -1,0 +1,8 @@
+id_pedido,data_venda,item,quantidade,custo_insumo,valor_venda,tempo_entrega_min
+101,2026-05-01,Combo Salmao,2,15.50,45.00,35
+102,2026-05-01,Yakisoba,1,8.00,28.00,42
+103,2026-05-01,Combo Salmao,1,15.50,45.00,NA
+104,2026-05-02,Temaki Atum,3,12.00,25.00,20
+105,2026-05-02,Combo Salmao,NA,15.50,45.00,55
+106,2026-05-03,Yakisoba,2,8.00,28.00,38
+107,2026-05-03,Temaki Atum,1,120.00,25.00,22
