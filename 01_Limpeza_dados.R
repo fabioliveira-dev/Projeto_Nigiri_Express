@@ -35,3 +35,28 @@ df_vendas_limpo <- df_vendas |>
 
 str(df_vendas_limpo)
 df_vendas_limpo
+
+# # FASE 3: ANÁLISE EXPLORATÓRIA (FECHAMENTO DE CAIXA) --------------------
+
+# summarise() serve para "espremer" a tabela e gerar um relatório resumo.
+# sum() faz a soma total da coluna.
+resumo_caixa <- df_vendas_limpo |>
+  summarise(
+    faturamento_geral = sum(faturamento_total),
+    lucro_geral = sum(lucro_bruto)
+  )
+
+# Mostrando o resultado no console
+resumo_caixa
+
+# group_by() separa os dados em "montinhos" baseados em uma coluna (ex: item)
+# summarise() vai fazer as somas para CADA montinho separadamente.
+desempenho_pratos <- df_vendas_limpo |>
+  group_by(item) |>
+  summarise(
+    total_vendido = sum(quantidade),
+    lucro_bruto_prato = sum(lucro_bruto)
+  )
+
+# Mostrando o resultado no console
+desempenho_pratos
