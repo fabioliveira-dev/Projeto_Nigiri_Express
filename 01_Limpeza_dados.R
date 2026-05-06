@@ -29,7 +29,9 @@ df_vendas_limpo <- df_vendas |>
   # == significa uma pergunta de "É igual a?"
   mutate(custo_insumo = ifelse(custo_insumo == 120, 12, custo_insumo)) |>
   # Tratamos todas inconssistencias nos dados.
-  filter(!is.na(tempo_entrega_min))
+  filter(!is.na(tempo_entrega_min))|> 
+  # Criamos novas tabelas e calculamos alguns valores
+  mutate(custo_total = custo_insumo * quantidade, faturamento_total = valor_venda * quantidade, lucro_bruto = faturamento_total - custo_total)
 
 str(df_vendas_limpo)
 df_vendas_limpo
